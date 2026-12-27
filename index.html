@@ -4,17 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Credible Plus - שוברים</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Heebo:wght@300;400;500;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
-body{font-family:'Assistant',sans-serif;background:#F0F2F5;font-size:15px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-input,select{font-size:16px!important}
-.out{animation:out .4s forwards ease-in-out}
-@keyframes out{to{transform:translateX(100%);opacity:0}}
+:root{color-scheme:light;--gl:#F6D19C;--g:#D4A55F;--gm:#C89644;--gd:#9C7229;--ink:#262626;--mut:#6B6B6B;--line:#EDEEF0;--ok:#2E7D5B;--err:#B3261E;--grad:linear-gradient(45deg,#9C7229 0%,#C89644 31%,#D4A55F 64%,#F6D19C 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F7F8F9;color:var(--ink);font:16px/1.45 Heebo,Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid var(--gm);outline-offset:2px}
+.num{font-family:'Bebas Neue',Heebo,sans-serif;line-height:1;letter-spacing:.01em}.num small{font:400 .55em Heebo,sans-serif;margin-inline-end:.1em}
+.wrap{max-width:640px;margin:auto;padding-inline:20px}
+.top{background:var(--ink);color:#F7F8F9;padding-bottom:64px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:16px}.logo{height:36px;width:auto;display:block}
+.ico{width:44px;height:44px;display:grid;place-items:center;color:var(--gl);border-radius:12px}
+.month{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:52px;font-size:38px;font-weight:700;line-height:1.1}
+.month i{font-style:normal;font-weight:300;color:var(--gl)}.month svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--grad);color:var(--ink)}
+.who{font-weight:300;color:#d9d9d9;margin-top:4px}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px}
+.sum b{display:block;font-weight:400;font-size:62px;color:var(--gl)}.sum span{font-weight:300}
+.track{height:8px;border-radius:8px;background:#ffffff24;overflow:hidden;margin-top:16px}.track div{height:100%;border-radius:8px;background:var(--grad);transition:width .5s}
+.light.track{background:var(--line);height:6px;margin-top:10px}
+.sheet{position:relative;margin-top:-36px;background:#F7F8F9;border-radius:28px 28px 0 0;padding-block:24px 120px;min-height:60vh}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}.pair>div+div{border-inline-start:1px solid #dcdde0;padding-inline-start:20px}
+.pair .num{font-size:46px;display:block}.pair span{color:var(--mut)}
+h2{font-size:20px;margin:0 0 4px}section{margin-bottom:32px}
+.row{display:block;width:100%;padding:14px 0;border-bottom:1px solid #e3e4e7}.row div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row strong{font-weight:500;font-size:17px}.row .num{font-size:25px}.row p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.nav{position:fixed;z-index:20;bottom:16px;left:50%;transform:translateX(-50%);display:flex;background:var(--ink);border-radius:30px;padding:5px;box-shadow:0 8px 24px #26262640}
+.nav button{color:#F7F8F9;min-width:124px;height:48px;border-radius:26px;text-align:center;font-weight:500}.nav .on{background:var(--grad);color:var(--ink);font-weight:700}
+.field{width:100%;height:50px;border:1px solid #d5d6da;border-radius:14px;background:#fff;padding-inline:14px;font-size:16px}
+.filters{display:grid;gap:10px;margin-bottom:18px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--gd)}
+/* שובר בצורת כרטיס עם קו תלישה */
+.ticket{display:grid;grid-template-columns:1fr 104px;margin-bottom:12px;filter:drop-shadow(0 2px 6px #2626261a)}
+.ticket>div{background:#fff;padding:16px;border-radius:16px}
+.ticket>div:first-child{-webkit-mask:radial-gradient(circle at 0 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat}
+.ticket>div:last-child{padding:12px 8px;display:grid;justify-items:center;align-content:center;gap:8px;border-right:2px dashed #d9c7a8;-webkit-mask:radial-gradient(circle at 100% 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat}
+.ticket strong{font-size:18px;font-weight:700;display:block}.ticket p{margin:2px 0 0;color:var(--mut);font-size:14px}.ticket .num{font-size:27px}
+.ticket.done>div{background:#eef5f1}.ticket.no>div{background:#f8eeed}.tag{font-size:14px;font-weight:700;color:var(--ok)}.no .tag{color:var(--err)}
+.go{color:var(--ink);min-height:44px;padding-inline:14px;border-radius:12px;background:var(--grad);font-weight:700;text-align:center;font-size:15px}.go.alt{background:none;border:1px solid var(--err);color:var(--err);padding-inline:8px;font-size:14px}
+.link{color:var(--gd);font-weight:700;min-height:44px}.empty{padding:48px 0;text-align:center;color:var(--mut)}.note{text-align:center;color:var(--mut);font-size:14px}
+.veil{position:fixed;inset:0;z-index:40;background:#1a1a1a99;display:flex;align-items:flex-end;justify-content:center}
+.pop{width:100%;max-width:640px;max-height:94vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px 28px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.head{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700}.head .ico{color:var(--ink)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 16px;border-bottom:1px solid #dcdde0}.years button{height:44px;text-align:center;color:var(--mut)}.years .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--gm)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#F7F8F9;border-radius:16px;padding:10px 12px 12px;min-height:106px;display:flex;flex-direction:column}
+.tile>b{font-weight:500}.tile .num{font-size:34px;margin-top:4px}.tile span{font-size:13px;color:var(--mut)}.tile .track{margin-top:auto;width:100%}
+.tile .fine{color:var(--ok);font-weight:700;font-size:14px;margin-top:10px}.tile .quiet{margin-top:10px;font-size:14px}
+.tile.on{background:var(--ink);color:#F7F8F9}.tile.on .num{color:var(--gl)}.tile.on span{color:#ddd}.tile.on .fine{color:#8fd3b3}.tile.on .track{background:#ffffff2e}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.acts button{height:52px;border-radius:12px;text-align:center;font-weight:700}.acts .c{border:1px solid var(--ink)}
+.toast{position:fixed;z-index:60;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--gl);padding:12px 22px;border-radius:24px;font-weight:700;width:max-content;max-width:92vw}.toast.bad,.alert{background:var(--err);color:#fff}
+.alert,.sync{padding:8px 16px;text-align:center;font-size:14px;font-weight:700}.sync{background:var(--gl);color:var(--ink)}
+.login{min-height:100vh;background:var(--ink);color:#F7F8F9;display:grid;align-content:center;justify-items:center;padding:24px;text-align:center}.login>div{width:100%;max-width:340px}.login .logo{height:58px;margin:0 auto 56px}
+.login h1{font-size:30px;margin:0 0 20px}.login input{width:100%;height:58px;border-radius:14px;border:1px solid var(--gd);background:#1a1a1a;color:#fff;text-align:center;font-size:22px}.login .go{width:100%;height:56px;margin-top:12px;font-size:18px}.login p{font-weight:300;font-size:14px}
 .spin{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:350px){.grid{grid-template-columns:1fr 1fr}.nav button{min-width:108px}}
 </style>
 </head>
 <body>
@@ -139,57 +188,28 @@ const Logo = ({ className = "h-8", lightMode = false }) => {
   );
 };
 
-function Bar({pct,color='#9c7229'}){
-  return <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full" style={{width:Math.min(100,pct)+'%',background:color}}/></div>;
-}
+const Num = ({v}) => <span className="num" dir="ltr"><small>₪</small>{Math.round(v||0).toLocaleString('he-IL')}</span>;
+const Track = ({pct,light}) => <div className={`track ${light?'light':''}`}><div style={{width:`${pct}%`}}/></div>;
+const Down = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>;
+const Close = <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>;
 
+function Groups({title,items,onPick}){
+  return <section><h2>{title}</h2>{items.map(g=>(
+    <button className="row" key={g.name} onClick={()=>onPick(g.name)}>
+      <div><strong>{g.name}</strong><Num v={g.open}/></div>
+      <Track light pct={g.total?g.done/g.total*100:0}/>
+      <p>{g.openCount?`${g.openCount} לא נמסרו מתוך ${g.count}`:'הכול נמסר ✓'}</p>
+    </button>))}
+    {!items.length && <div className="empty">אין שוברים בחודש הזה</div>}
+  </section>;
+}
 function Dashboard({scoped,user,onPickManager,onPickAgency}){
-  const s = summarize(scoped);
-  const pct = s.total ? s.done/s.total*100 : 0;
-  const byAgency = groupBy(scoped, v=>v.agency);
-  const byManager = user.role==='admin' ? groupBy(scoped, v=>v.manager) : [];
-  const Row = ({g,onClick}) => (
-    <div onClick={onClick} className={`py-3 border-b last:border-0 ${onClick?'cursor-pointer active:bg-slate-50':''}`}>
-      <div className="flex justify-between items-baseline mb-1.5">
-        <span className="font-bold text-[16px]">{g.name}{onClick && <span className="text-slate-300 mr-1.5">‹</span>}</span>
-        <span className="text-[15px] font-bold">{money(g.open)} <span className="text-slate-400 font-normal text-[13px]">פתוח</span></span>
-      </div>
-      <Bar pct={g.total?g.done/g.total*100:0} color="#10b981"/>
-      <div className="flex justify-between text-[13px] text-slate-500 mt-1.5">
-        <span>נמסרו {g.doneCount} מתוך {g.count}</span><span>{money(g.done)} מתוך {money(g.total)}</span>
-      </div>
-    </div>
-  );
-  return (
-    <div className="space-y-3">
-      <div className="bg-[#262626] text-white rounded-3xl p-5 shadow border-b-4 border-[#9c7229]">
-        <div className="text-[14px] opacity-70">{user.role==='admin'?'כל האזורים':'האזור שלי'} · יתרה למסירה</div>
-        <div className="text-[38px] font-black leading-tight" style={{color:'#f6d19c'}}>{money(s.open)}</div>
-        <div className="mt-3"><Bar pct={pct} color="#10b981"/></div>
-        <div className="flex justify-between text-[14px] mt-2 opacity-90">
-          <span>נמסר {money(s.done)} ({Math.round(pct)}%)</span><span>סה"כ {money(s.total)}</span>
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white rounded-2xl p-4 border-b-4 border-amber-400 text-center shadow-sm">
-          <div className="text-[30px] font-black">{s.openCount}</div><div className="text-[14px] text-slate-500">שוברים ממתינים</div>
-        </div>
-        <div className="bg-white rounded-2xl p-4 border-b-4 border-emerald-500 text-center shadow-sm">
-          <div className="text-[30px] font-black">{s.doneCount}</div><div className="text-[14px] text-slate-500">שוברים שנמסרו</div>
-        </div>
-      </div>
-      {user.role==='admin' && byManager.length>0 && (
-        <div className="bg-white rounded-2xl p-4 shadow-sm border">
-          <h3 className="font-extrabold text-[17px] mb-1">לפי מנהל אזור</h3>
-          {byManager.map(g=><Row key={g.name} g={g} onClick={()=>onPickManager(g.name)}/>)}
-        </div>
-      )}
-      <div className="bg-white rounded-2xl p-4 shadow-sm border">
-        <h3 className="font-extrabold text-[17px] mb-1">לפי סוכנות</h3>
-        {byAgency.length? byAgency.map(g=><Row key={g.name} g={g} onClick={()=>onPickAgency(g.name)}/>) : <div className="text-slate-400 py-6 text-center">אין נתונים לחודש זה</div>}
-      </div>
-    </div>
-  );
+  const s=summarize(scoped);
+  return <>
+    <div className="pair"><div><b className="num">{s.openCount}</b><span>ממתינים למסירה</span></div><div><b className="num">{s.doneCount}</b><span>כבר נמסרו</span></div></div>
+    {user.role==='admin' && <Groups title="לפי מנהל אזור" items={groupBy(scoped,v=>v.manager)} onPick={onPickManager}/>}
+    <Groups title="לפי סוכנות" items={groupBy(scoped,v=>v.agency)} onPick={onPickAgency}/>
+  </>;
 }
 
 function App(){
@@ -201,7 +221,6 @@ function App(){
   const [online,setOnline] = useState(navigator.onLine);
   const [toast,setToast] = useState(null);
   const [confirm,setConfirm] = useState(null);
-  const [leaving,setLeaving] = useState(null);
   const [tab,setTab] = useState('dash');
   const [showDone,setShowDone] = useState(false);
   const now = new Date();
@@ -220,16 +239,50 @@ function App(){
 
   const years = useMemo(()=>{const c=now.getFullYear();return [c-2,c-1,c,c+1].map(String)},[]);
 
+  // נתוני כל החודשים, לספירת "לא נמסרו" בבורר החודשים
+  const [monthRows,setMonthRows] = useState({});   // `${m}_${y}` -> שורות
+  const [monthErr,setMonthErr] = useState({});
+  const [monthsOpen,setMonthsOpen] = useState(false);
+  const stamps = useRef({}), inFlight = useRef({});
+  const userRef = useRef(user); userRef.current = user;
+  const remember = (mm,yy,rows) => {
+    if(!userRef.current) return; // התנתק בזמן הטעינה
+    const k=`${mm}_${yy}`;
+    stamps.current[k]=Date.now();
+    setMonthRows(s=>({...s,[k]:rows}));
+    setMonthErr(s=>({...s,[k]:false}));
+    try{sessionStorage.setItem(`v_data_${k}`,JSON.stringify(rows))}catch{}
+  };
+  // טעינת שאר החודשים ברקע, עד 3 במקביל. מדלג על חודש שנטען בשתי הדקות האחרונות
+  const loadMonths = useCallback(async yy=>{
+    const cur=Number(mRef.current);
+    const queue=MONTHS.map((_,i)=>i+1).filter(n=>n!==cur).sort((a,b)=>Math.abs(a-cur)-Math.abs(b-cur)).map(n=>String(n).padStart(2,'0'));
+    const worker=async()=>{
+      while(queue.length && userRef.current && yRef.current===yy){
+        const mm=queue.shift(), k=`${mm}_${yy}`, before=stamps.current[k];
+        if(inFlight.current[k] || (before && Date.now()-before<120000)) continue;
+        inFlight.current[k]=true;
+        try{
+          const rows=await apiGet(mm,yy);
+          if(stamps.current[k]===before) remember(mm,yy,rows); // לא לדרוס נתון חדש יותר
+        }catch(e){ console.error(e); setMonthErr(s=>({...s,[k]:true})); }
+        finally{ delete inFlight.current[k]; }
+      }
+    };
+    await Promise.all([worker(),worker(),worker()]);
+  },[]);
+  useEffect(()=>{ if(user) loadMonths(y); },[user,y]);
+
   const load = useCallback(async (mm,yy,silent)=>{
     const key=`v_data_${mm}_${yy}`;
-    if(!silent){ const c=sessionStorage.getItem(key); if(c) setData(JSON.parse(c)); else setLoading(true); }
+    if(!silent){ const c=sessionStorage.getItem(key); if(c) setData(JSON.parse(c)); else { setData([]); setLoading(true); } }
     try{
       let rows;
       try{ rows = await apiGet(mm,yy); }catch(e1){ await sleep(1500); rows = await apiGet(mm,yy); }
       if(mRef.current===mm && yRef.current===yy){ setData(rows); setUpdatedAt(new Date()); setLoadErr(false); }
-      try{sessionStorage.setItem(key,JSON.stringify(rows))}catch{}
+      remember(mm,yy,rows);
     }catch(e){ console.error(e); setLoadErr(String((e&&e.message)||e)); }
-    finally{ setLoading(false); }
+    finally{ if(mRef.current===mm && yRef.current===yy) setLoading(false); }
   },[]);
 
   useEffect(()=>{ if(user) load(m,y); },[user,m,y]);
@@ -252,7 +305,7 @@ function App(){
     if(!cur || cur.status!==p.status) return; // הוחלף בעדכון חדש יותר
     if(ok){
       if(mRef.current===p.month && yRef.current===p.year) setData(fresh);
-      try{sessionStorage.setItem(`v_data_${p.month}_${p.year}`,JSON.stringify(fresh))}catch{}
+      remember(p.month,p.year,fresh);
       changePend(s=>{const n={...s};delete n[id];return n;});
       say('נשמר בגיליון ✓');
     }else{
@@ -263,7 +316,6 @@ function App(){
 
   const act = (id,status)=>{
     changePend(s=>({...s,[id]:{status,month:m,year:y,state:'syncing'}}));
-    if(user.role==='manager') setLeaving(id), setTimeout(()=>setLeaving(null),400);
     push(id);
   };
 
@@ -278,6 +330,24 @@ function App(){
 
   const rows = useMemo(()=>data.map(v=>({...v, st: pend[v.id]?.status ?? v.status, sync: pend[v.id]?.state})),[data,pend]);
   const scoped = useMemo(()=>rows.filter(v=>user&&inArea(v,user)),[rows,user]);
+  // סיכום לכל חודש בשנה שנבחרה, לפי ההרשאה של המשתמש וכולל עדכונים שטרם סונכרנו
+  const countsKey = user ? `v_counts_${user.name}_${y}` : null;
+  const monthCounts = useMemo(()=>{
+    if(!user) return {};
+    const out={...store.get(countsKey,{})}; // המספרים מהביקור הקודם, עד שהחדשים נטענים
+    MONTHS.forEach((_,i)=>{
+      const mm=String(i+1).padStart(2,'0'), rs=monthRows[`${mm}_${y}`];
+      if(!rs) return;
+      const t=summarize(rs.filter(v=>inArea(v,user)).map(v=>{
+        const p=pend[v.id];
+        return {...v, st: p&&p.month===mm&&p.year===y ? p.status : v.status};
+      }));
+      out[mm]={open:t.openCount,count:t.count};
+    });
+    return out;
+  },[monthRows,pend,user,y]);
+  useEffect(()=>{ if(countsKey && Object.keys(monthRows).length) store.set(countsKey,monthCounts); },[monthCounts]);
+
   const agencies = useMemo(()=>[...new Set(scoped.map(v=>v.agency).filter(Boolean))].sort(),[scoped]);
   const managers = useMemo(()=>[...new Set(scoped.map(v=>(v.manager||'').trim()).filter(Boolean))].sort(),[scoped]);
 
@@ -304,150 +374,86 @@ function App(){
   };
 
   const login = u=>{ setUser(u); store.set('v_user',u); };
-  const logout = ()=>{ localStorage.removeItem('v_user'); sessionStorage.clear(); setUser(null); setData([]); };
+  const logout = ()=>{ localStorage.removeItem('v_user'); sessionStorage.clear(); setUser(null); setData([]); setMonthRows({}); setMonthErr({}); setMonthsOpen(false); stamps.current={}; };
 
   if(!user) return <Login onLogin={login}/>;
 
   const pendCount = Object.keys(pend).length;
   const failedCount = Object.values(pend).filter(p=>p.state==='failed').length;
 
+  const s = summarize(scoped), pct = s.total ? s.done/s.total*100 : 0;
   return (
-    <div className="min-h-screen pb-24 w-full">
-      <nav className="bg-[#262626] text-white sticky top-0 z-40 border-b border-[#9c7229]/40 shadow-lg">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
-          <div>
-            <Logo className="h-8 w-auto" lightMode={true}/>
-            <span className="text-[13px] text-[#f6d19c] font-bold bg-[#9c7229]/25 px-2.5 py-0.5 rounded-md inline-block mt-1">{user.name}</span>
+    <>
+      <header className="top">
+        {(!online||loadErr||failedCount>0) ? <div className="alert">{!online?'אין חיבור לאינטרנט. עדכונים יישלחו כשהחיבור יחזור':failedCount?`${failedCount} עדכונים לא נשמרו בגיליון`:<>טעינת הנתונים נכשלה <button onClick={()=>load(m,y)}><u>נסה שוב</u></button></>}</div>
+          : pendCount>0 && <div className="sync">שומר {pendCount} עדכונים...</div>}
+        <div className="wrap">
+          <div className="bar"><Logo className="logo" lightMode={true}/>
+            <div style={{display:'flex'}}><button className="ico" aria-label="רענון" onClick={()=>load(m,y,true)}>{Ic.refresh}</button>
+              {user.role==='admin' && <button className="ico" aria-label="ייצוא" onClick={exportCsv}>{Ic.dl}</button>}<button className="ico" aria-label="התנתקות" onClick={logout}>{Ic.out}</button></div>
           </div>
-          <div className="flex gap-1">
-            <button aria-label="רענון" onClick={()=>load(m,y,true)} className="p-2.5 hover:bg-white/10 rounded-xl text-[#f6d19c]"><span className={loading?'spin inline-block':'inline-block'}>{Ic.refresh}</span></button>
-            {user.role==='admin' && <button aria-label="ייצוא" onClick={exportCsv} className="p-2.5 hover:bg-white/10 rounded-xl text-[#f6d19c]">{Ic.dl}</button>}
-            <button aria-label="התנתקות" onClick={logout} className="p-2.5 hover:bg-white/10 rounded-xl">{Ic.out}</button>
-          </div>
+          <button className="month" aria-expanded={monthsOpen} onClick={()=>{loadMonths(y);setMonthsOpen(true)}}><span>{MONTHS[Number(m)-1]} <i>{y}</i></span>{Down}</button>
+          <div className="who">{user.name}</div>
+          <div className="sum"><div><span>נשאר למסור</span><b><Num v={s.open}/></b></div><span>נמסרו {Math.round(pct)}%</span></div>
+          <Track pct={pct}/>
         </div>
-        {(!online||loadErr||pendCount>0) && (
-          <div className={`text-center text-[14px] font-bold py-1.5 ${(!online||loadErr||failedCount)?'bg-red-600':'bg-amber-500 text-black'}`}>
-            {!online ? 'אין חיבור לאינטרנט. עדכונים יישלחו כשהחיבור יחזור'
-              : failedCount ? `${failedCount} עדכונים לא נשמרו בגיליון`
-              : loadErr ? <span>טעינת הנתונים נכשלה <button className="underline mr-2" onClick={()=>load(m,y)}>נסה שוב</button><span className="block text-[12px] font-normal opacity-90 px-3">{String(loadErr)}</span></span>
-              : `מסנכרן ${pendCount} עדכונים מול הגיליון...`}
-          </div>
-        )}
-      </nav>
-
-      <main className="max-w-3xl mx-auto p-3 space-y-3">
-        <div className="bg-white rounded-2xl shadow-sm border p-3 flex gap-2">
-          <select value={m} onChange={e=>setM(e.target.value)} className="bg-slate-50 border rounded-xl py-2.5 px-3 flex-1">
-            {MONTHS.map((n,i)=><option key={i} value={String(i+1).padStart(2,'0')}>{n}</option>)}
-          </select>
-          <select value={y} onChange={e=>setY(e.target.value)} className="bg-slate-50 border rounded-xl py-2.5 px-3 w-28">
-            {years.map(v=><option key={v}>{v}</option>)}
-          </select>
-        </div>
-
-        <div className="grid grid-cols-2 bg-white rounded-2xl p-1 border shadow-sm text-[16px] font-bold">
-          {[['dash','דשבורד'],['list','שוברים']].map(([k,n])=>(
-            <button key={k} onClick={()=>setTab(k)} className={`py-2.5 rounded-xl transition ${tab===k?'bg-[#262626] text-[#f6d19c]':'text-slate-500'}`}>{n}</button>
-          ))}
-        </div>
-
-        {tab==='dash' ? (
-          loading && !data.length ? <Spinner/> :
+      </header>
+      <main className="sheet"><div className="wrap">
+        {loading && !data.length ? <div className="empty">טוען...</div> : tab==='dash' ?
           <Dashboard scoped={scoped} user={user} onPickManager={n=>{setMgr(n);setAgency('All');setTab('list')}} onPickAgency={n=>{setAgency(n);setMgr('All');setTab('list')}}/>
-        ) : (
-          <>
-            {(agency!=='All'||mgr!=='All') && (
-              <button onClick={()=>{setAgency('All');setMgr('All');setTab('dash')}} className="w-full bg-white border rounded-2xl py-3 font-bold text-[15px] shadow-sm">
-                חזרה לדשבורד | מציג: {agency!=='All'?agency:mgr}
-              </button>
-            )}
-            <div className="bg-white rounded-2xl shadow-sm border p-3 space-y-2">
-              <input value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לקוח, סוכן, סוכנות, יבואן..." className="w-full bg-slate-50 border rounded-xl px-4 py-3 outline-none"/>
-              <div className="flex gap-2">
-                <select value={agency} onChange={e=>setAgency(e.target.value)} className="bg-slate-50 border rounded-xl py-2.5 px-3 flex-1">
-                  <option value="All">כל הסוכנויות</option>
-                  {agencies.map(a=><option key={a}>{a}</option>)}
-                </select>
-                {user.role==='admin' && (
-                  <select value={mgr} onChange={e=>setMgr(e.target.value)} className="bg-slate-50 border rounded-xl py-2.5 px-3 flex-1">
-                    <option value="All">כל המנהלים</option>
-                    {managers.map(a=><option key={a}>{a}</option>)}
-                  </select>
-                )}
-              </div>
-              {user.role==='manager' && (
-                <label className="flex items-center gap-2 text-[15px] pt-1"><input type="checkbox" checked={showDone} onChange={e=>setShowDone(e.target.checked)} className="w-5 h-5"/> הצג גם שוברים שנמסרו</label>
-              )}
+        : <>
+          <div className="filters">
+            <input className="field" id="q" aria-label="חיפוש" value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לקוח, סוכן או סוכנות"/>
+            <div className="two">
+              <select className="field" aria-label="סוכנות" value={agency} onChange={e=>setAgency(e.target.value)}><option value="All">כל הסוכנויות</option>{agencies.map(a=><option key={a}>{a}</option>)}</select>
+              {user.role==='admin' && <select className="field" aria-label="מנהל אזור" value={mgr} onChange={e=>setMgr(e.target.value)}><option value="All">כל המנהלים</option>{managers.map(a=><option key={a}>{a}</option>)}</select>}
             </div>
-
-            {loading && !data.length ? <Spinner/> : (
-              <div className="space-y-2">
-                {list.map(v=>(
-                  <div key={v.id} className={`rounded-2xl border p-3.5 flex items-center gap-3 shadow-sm ${leaving===v.id?'out':''} ${v.st===DONE?'bg-emerald-50 border-emerald-200':v.st===NO?'bg-red-50 border-red-200':'bg-white'}`}>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[17px] font-bold truncate">{v.customerName}</div>
-                      <div className="text-[14px] text-slate-600 truncate">{v.agency}{v.importer?` | ${v.importer}`:''}</div>
-                      <div className="text-[13px] text-slate-400 truncate">{v.agentName}{user.role==='admin'&&v.manager?` | ${v.manager}`:''}</div>
-                      {v.sync==='syncing' && <div className="text-[13px] font-bold text-amber-600 mt-1">שומר בגיליון...</div>}
-                      {v.sync==='failed' && <div className="text-[13px] font-bold text-red-600 mt-1">לא נשמר. <button className="underline" onClick={()=>push(v.id)}>נסה שוב</button></div>}
-                    </div>
-                    <div className="text-[19px] font-black whitespace-nowrap">{money(v.amount)}</div>
-                    <div className="w-11 flex justify-center">
-                      {v.st===DONE ? <span className="text-emerald-600">{Ic.check}</span>
-                       : v.st===NO ? <span className="text-red-500 font-black text-lg">X</span>
-                       : user.role==='admin'
-                         ? <button aria-label="לא נותנים" onClick={()=>setConfirm({id:v.id,status:NO,v})} className="w-11 h-11 rounded-xl bg-slate-100 text-red-500 flex items-center justify-center active:scale-90">{Ic.trash}</button>
-                         : <button aria-label="סמן כנמסר" onClick={()=>setConfirm({id:v.id,status:DONE,v})} className="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow active:scale-90">{Ic.check}</button>}
-                    </div>
-                  </div>
-                ))}
-                {!list.length && <div className="p-10 text-center text-slate-400 text-[16px]">אין שוברים להצגה</div>}
-              </div>
-            )}
-          </>
-        )}
-        {updatedAt && <div className="text-center text-[13px] text-slate-400">עודכן לאחרונה: {updatedAt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</div>}
-      </main>
-
-      {confirm && (
-        <div className="fixed inset-0 bg-black/50 z-[150] flex items-end sm:items-center justify-center p-4" onClick={()=>setConfirm(null)}>
-          <div className="bg-white rounded-3xl p-6 w-full max-w-sm text-center" onClick={e=>e.stopPropagation()}>
-            <div className="text-[19px] font-extrabold mb-1">{confirm.status===DONE?'לסמן כנמסר?':'לסמן "לא נותנים"?'}</div>
-            <div className="text-[16px] text-slate-600 mb-5">{confirm.v.customerName} | {money(confirm.v.amount)}</div>
-            <div className="flex gap-3">
-              <button onClick={()=>setConfirm(null)} className="flex-1 py-3.5 rounded-xl bg-slate-100 font-bold text-[16px]">ביטול</button>
-              <button onClick={()=>{act(confirm.id,confirm.status);setConfirm(null)}} className="flex-1 py-3.5 rounded-xl bg-[#262626] text-[#f6d19c] font-bold text-[16px]">אישור</button>
-            </div>
+            {user.role==='manager' && <label className="check"><input type="checkbox" checked={showDone} onChange={e=>setShowDone(e.target.checked)}/>הצג גם שוברים שנמסרו</label>}
           </div>
-        </div>
-      )}
-      {toast && <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full shadow-xl text-[15px] font-bold z-[200] max-w-[92vw] text-center ${toast.bad?'bg-red-600 text-white':'bg-[#262626] text-[#f6d19c] border border-[#9c7229]'}`}>{toast.text}</div>}
-    </div>
+          {list.map(v=>(
+            <article key={v.id} className={`ticket ${v.sync?'':v.st===DONE?'done':v.st===NO?'no':''}`}>
+              <div><strong>{v.customerName}</strong><p>{v.agency}{v.importer?` | ${v.importer}`:''}</p><p>{v.agentName}{user.role==='admin'&&v.manager?` | ${v.manager}`:''}</p>
+                {v.sync==='failed' && <button className="link" onClick={()=>push(v.id)}>נסה לשמור שוב</button>}</div>
+              <div><Num v={v.amount}/>
+                {v.sync ? <span className="note">{v.sync==='failed'?'לא נשמר':'שומר...'}</span> : v.st===DONE ? <span className="tag">נמסר ✓</span> : v.st===NO ? <span className="tag">לא נותנים</span>
+                  : user.role==='admin' ? <button className="go alt" onClick={()=>setConfirm({id:v.id,status:NO,v})}>לא נותנים</button>
+                  : <button className="go" onClick={()=>setConfirm({id:v.id,status:DONE,v})}>נמסר</button>}</div>
+            </article>))}
+          {!list.length && <div className="empty">אין שוברים להצגה</div>}
+        </>}
+        {updatedAt && <p className="note">עודכן לאחרונה: {updatedAt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}</p>}
+      </div></main>
+      <nav className="nav">{[['dash','סיכום'],['list','שוברים']].map(([k,n])=><button key={k} className={tab===k?'on':''} aria-pressed={tab===k} onClick={()=>{setTab(k);window.scrollTo(0,0)}}>{n}</button>)}</nav>
+      {monthsOpen && <Months m={m} y={y} years={years} counts={monthCounts} errs={monthErr} onYear={setY} onClose={()=>setMonthsOpen(false)} onPick={mm=>{setM(mm);setMonthsOpen(false)}}/>}
+      {confirm && <div className="veil" onClick={()=>setConfirm(null)}><div className="pop" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
+        <div className="head">{confirm.status===DONE?'לסמן כנמסר?':'לסמן "לא נותנים"?'}</div><p>{confirm.v.customerName}, {money(confirm.v.amount)}</p>
+        <div className="acts"><button className="c" onClick={()=>setConfirm(null)}>ביטול</button><button className="go" onClick={()=>{act(confirm.id,confirm.status);setConfirm(null)}}>אישור</button></div></div></div>}
+      {toast && <div role="status" className={`toast ${toast.bad?'bad':''}`}>{toast.text}</div>}
+    </>
   );
 }
 
-const Spinner = () => <div className="p-12 text-center"><div className="w-8 h-8 border-4 border-[#9c7229] border-t-transparent spin rounded-full mx-auto"/></div>;
+function Months({m,y,years,counts,errs,onYear,onClose,onPick}){
+  useEffect(()=>{ const esc=e=>{if(e.key==='Escape')onClose()}; window.addEventListener('keydown',esc); return ()=>window.removeEventListener('keydown',esc); },[]);
+  return <div className="veil" onClick={onClose}><div className="pop" role="dialog" aria-modal="true" aria-label="בחירת חודש" onClick={e=>e.stopPropagation()}>
+    <div className="head">בחירת חודש<button className="ico" aria-label="סגירה" onClick={onClose}>{Close}</button></div>
+    <div className="years">{years.map(v=><button key={v} className={v===y?'on':''} aria-pressed={v===y} onClick={()=>onYear(v)}>{v}</button>)}</div>
+    <div className="grid">{MONTHS.map((n,i)=>{
+      const mm=String(i+1).padStart(2,'0'), c=counts[mm];
+      return <button key={mm} className={`tile ${mm===m?'on':''}`} data-m={mm} onClick={()=>onPick(mm)}><b>{n}</b>
+        {!c ? <span className="quiet">{errs[`${mm}_${y}`]?'לא נטען':'טוען...'}</span> : !c.count ? <span className="quiet">אין שוברים</span>
+          : !c.open ? <span className="fine">הכול נמסר ✓</span> : <><em className="num" style={{fontStyle:'normal'}}>{c.open}</em><span>{c.open===1?'לא נמסר':'לא נמסרו'}</span></>}
+        {c && c.count>0 && <Track light pct={(c.count-c.open)/c.count*100}/>}</button>;
+    })}</div></div></div>;
+}
 
 function Login({onLogin}){
-  const [pin,setPin]=useState(''); const [err,setErr]=useState('');
-  const submit=()=>{
-    const p=pin.trim().toLowerCase();
-    if(p===ADMIN_CODE) onLogin({role:'admin',name:'מנהל מערכת'});
-    else if(AREA_MANAGERS[p]) onLogin({role:'manager',name:AREA_MANAGERS[p]});
-    else { setErr('קוד שגוי, נסה שוב'); setPin(''); setTimeout(()=>setErr(''),3000); }
-  };
-  return (
-    <div className="min-h-screen flex items-center justify-center p-6">
-      <div className="bg-white p-8 rounded-[2rem] shadow-xl w-full max-w-[360px] text-center border-b-8 border-slate-200">
-        <Logo className="h-12 mx-auto mb-6"/>
-        <h1 className="text-[22px] font-black mb-5">כניסה למערכת</h1>
-        <input type="password" value={pin} onChange={e=>setPin(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submit()} placeholder="קוד כניסה" className="w-full text-center text-2xl py-3 bg-slate-50 border-2 rounded-xl mb-2 outline-none focus:border-[#9c7229]"/>
-        {err && <p className="text-red-500 text-[15px] font-bold mb-2">{err}</p>}
-        <button onClick={submit} className="w-full bg-[#262626] text-[#f6d19c] py-4 rounded-xl font-bold text-[17px] shadow-lg active:scale-95 transition mt-2">התחברות</button>
-        <p className="text-[12px] text-slate-400 mt-6 pt-5 border-t">* כל הזכויות שמורות לקרדיבל פלוס בע״מ</p>
-      </div>
-    </div>
-  );
+  const [pin,setPin]=useState(''), [err,setErr]=useState('');
+  const submit=e=>{ e.preventDefault(); const p=pin.trim().toLowerCase();
+    if(p===ADMIN_CODE) onLogin({role:'admin',name:'מנהל מערכת'}); else if(AREA_MANAGERS[p]) onLogin({role:'manager',name:AREA_MANAGERS[p]}); else {setErr('קוד שגוי, נסה שוב');setPin('')} };
+  return <div className="login"><div><Logo className="logo" lightMode={true}/><h1>כניסה לשוברים</h1>
+    <form onSubmit={submit}><input type="password" aria-label="קוד כניסה" placeholder="קוד כניסה" value={pin} onChange={e=>{setPin(e.target.value);setErr('')}}/><button className="go">התחברות</button></form>
+    <p role="alert">{err}</p><p>* כל הזכויות שמורות לקרדיבל פלוס בע״מ</p></div></div>;
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
