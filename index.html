@@ -28,13 +28,14 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 .light.track{background:var(--line);height:6px;margin-top:10px}
 .sheet{position:relative;margin-top:-36px;background:#F7F8F9;border-radius:28px 28px 0 0;padding-block:24px 120px;min-height:60vh}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}.pair>div+div{border-inline-start:1px solid #dcdde0;padding-inline-start:20px}
-.pair .num{font-size:46px;display:block}.pair span{color:var(--mut)}
+.pair .num{font-size:46px;display:block}.pair span{font-weight:500}.pair .wait{color:var(--err)}.pair .given{color:var(--ok)}
 h2{font-size:20px;margin:0 0 4px}section{margin-bottom:32px}
 .row{display:block;width:100%;padding:14px 0;border-bottom:1px solid #e3e4e7}.row div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .row strong{font-weight:500;font-size:17px}.row .num{font-size:25px}.row p{margin:6px 0 0;color:var(--mut);font-size:14px}
 .nav{position:fixed;z-index:20;bottom:16px;left:50%;transform:translateX(-50%);display:flex;background:var(--ink);border-radius:30px;padding:5px;box-shadow:0 8px 24px #26262640}
 .nav button{color:#F7F8F9;min-width:124px;height:48px;border-radius:26px;text-align:center;font-weight:500}.nav .on{background:var(--grad);color:var(--ink);font-weight:700}
 .field{width:100%;height:50px;border:1px solid #d5d6da;border-radius:14px;background:#fff;padding-inline:14px;font-size:16px}
+.back{position:sticky;top:10px;z-index:10;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 16px;margin-bottom:14px;border-radius:14px;background:var(--ink);color:#F7F8F9;font-weight:700;box-shadow:0 4px 14px #26262633}.back svg{width:22px;height:22px;flex:none;color:var(--gl);transform:rotate(-90deg)}.back span{margin-inline-start:auto;font-weight:400;color:var(--gl);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .filters{display:grid;gap:10px;margin-bottom:18px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--gd)}
 /* שובר בצורת כרטיס עם קו תלישה */
@@ -206,7 +207,7 @@ function Groups({title,items,onPick}){
 function Dashboard({scoped,user,onPickManager,onPickAgency}){
   const s=summarize(scoped);
   return <>
-    <div className="pair"><div><b className="num">{s.openCount}</b><span>ממתינים למסירה</span></div><div><b className="num">{s.doneCount}</b><span>כבר נמסרו</span></div></div>
+    <div className="pair"><div className="wait"><b className="num">{s.openCount}</b><span>ממתינים למסירה</span></div><div className="given"><b className="num">{s.doneCount}</b><span>כבר נמסרו</span></div></div>
     {user.role==='admin' && <Groups title="לפי מנהל אזור" items={groupBy(scoped,v=>v.manager)} onPick={onPickManager}/>}
     <Groups title="לפי סוכנות" items={groupBy(scoped,v=>v.agency)} onPick={onPickAgency}/>
   </>;
@@ -381,6 +382,8 @@ function App(){
   const pendCount = Object.keys(pend).length;
   const failedCount = Object.values(pend).filter(p=>p.state==='failed').length;
 
+  // פתיחת השוברים של אזור או סוכנות, כשהרשימה בראש המסך
+  const openList = (mg,ag)=>{ setMgr(mg); setAgency(ag); setTab('list'); setTimeout(()=>document.querySelector('.sheet').scrollIntoView(),0); };
   const s = summarize(scoped), pct = s.total ? s.done/s.total*100 : 0;
   return (
     <>
@@ -400,8 +403,9 @@ function App(){
       </header>
       <main className="sheet"><div className="wrap">
         {loading && !data.length ? <div className="empty">טוען...</div> : tab==='dash' ?
-          <Dashboard scoped={scoped} user={user} onPickManager={n=>{setMgr(n);setAgency('All');setTab('list')}} onPickAgency={n=>{setAgency(n);setMgr('All');setTab('list')}}/>
+          <Dashboard scoped={scoped} user={user} onPickManager={n=>openList(n,'All')} onPickAgency={n=>openList('All',n)}/>
         : <>
+          {(agency!=='All'||mgr!=='All') && <button className="back" onClick={()=>{setAgency('All');setMgr('All');setTab('dash');window.scrollTo(0,0)}}>{Down}חזרה לדשבורד<span>{[mgr,agency].filter(x=>x!=='All').join(' | ')}</span></button>}
           <div className="filters">
             <input className="field" id="q" aria-label="חיפוש" value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש לקוח, סוכן או סוכנות"/>
             <div className="two">
