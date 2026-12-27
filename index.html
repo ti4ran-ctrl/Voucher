@@ -9,7 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"></script>
 <style>
-:root{color-scheme:light;--gl:#F6D19C;--g:#D4A55F;--gm:#C89644;--gd:#9C7229;--ink:#262626;--mut:#6B6B6B;--line:#EDEEF0;--ok:#2E7D5B;--err:#B3261E;--grad:linear-gradient(45deg,#9C7229 0%,#C89644 31%,#D4A55F 64%,#F6D19C 100%)}
+:root{color-scheme:light;--gl:#F6D19C;--g:#D4A55F;--gm:#C89644;--gd:#9C7229;--ink:#262626;--mut:#6B6B6B;--line:#EDEEF0;--ok:#4C7048;--wait:#A3452C;--err:#B3261E;--grad:linear-gradient(45deg,#9C7229 0%,#C89644 31%,#D4A55F 64%,#F6D19C 100%)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#F7F8F9;color:var(--ink);font:16px/1.45 Heebo,Assistant,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:start}
@@ -28,7 +28,7 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 .light.track{background:var(--line);height:6px;margin-top:10px}
 .sheet{position:relative;margin-top:-36px;background:#F7F8F9;border-radius:28px 28px 0 0;padding-block:24px 120px;min-height:60vh}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}.pair>div+div{border-inline-start:1px solid #dcdde0;padding-inline-start:20px}
-.pair .num{font-size:46px;display:block}.pair span{font-weight:500}.pair .wait{color:var(--err)}.pair .given{color:var(--ok)}
+.pair .num{font-size:46px;display:block}.pair span{display:flex;align-items:center;gap:8px;font-weight:500;margin-top:4px}.pair span::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}.wait span{color:var(--wait)}.given span{color:var(--ok)}
 h2{font-size:20px;margin:0 0 4px}section{margin-bottom:32px}
 .row{display:block;width:100%;padding:14px 0;border-bottom:1px solid #e3e4e7}.row div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .row strong{font-weight:500;font-size:17px}.row .num{font-size:25px}.row p{margin:6px 0 0;color:var(--mut);font-size:14px}
@@ -44,8 +44,8 @@ h2{font-size:20px;margin:0 0 4px}section{margin-bottom:32px}
 .ticket>div:first-child{-webkit-mask:radial-gradient(circle at 0 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat}
 .ticket>div:last-child{padding:12px 8px;display:grid;justify-items:center;align-content:center;gap:8px;border-right:2px dashed #d9c7a8;-webkit-mask:radial-gradient(circle at 100% 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,#0000 8px,#000 8.5px) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 8px,#000 8.5px) 0 100%/100% 51% no-repeat}
 .ticket strong{font-size:18px;font-weight:700;display:block}.ticket p{margin:2px 0 0;color:var(--mut);font-size:14px}.ticket .num{font-size:27px}
-.ticket.done>div{background:#eef5f1}.ticket.no>div{background:#f8eeed}.tag{font-size:14px;font-weight:700;color:var(--ok)}.no .tag{color:var(--err)}
-.go{color:var(--ink);min-height:44px;padding-inline:14px;border-radius:12px;background:var(--grad);font-weight:700;text-align:center;font-size:15px}.go.alt{background:none;border:1px solid var(--err);color:var(--err);padding-inline:8px;font-size:14px}
+.ticket.done>div{background:#eef5f1}.ticket.no>div{background:#f8eeed}.tag{font-size:14px;font-weight:700;color:var(--ok)}.no .tag{color:var(--wait)}
+.go{color:var(--ink);min-height:44px;padding-inline:14px;border-radius:12px;background:var(--grad);font-weight:700;text-align:center;font-size:15px}.go.alt{background:none;border:1px solid var(--wait);color:var(--wait);padding-inline:8px;font-size:14px}
 .link{color:var(--gd);font-weight:700;min-height:44px}.empty{padding:48px 0;text-align:center;color:var(--mut)}.note{text-align:center;color:var(--mut);font-size:14px}
 .veil{position:fixed;inset:0;z-index:40;background:#1a1a1a99;display:flex;align-items:flex-end;justify-content:center}
 .pop{width:100%;max-width:640px;max-height:94vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px 28px;animation:up .25s ease-out}
